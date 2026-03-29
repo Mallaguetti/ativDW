@@ -1,0 +1,108 @@
+<div class="container mt-5">
+    <h2 class="mb-4">Ficha de Matrícula - IFES</h2>
+
+    <form #form="ngForm" (ngSubmit)="onSubmit(form)">
+    <!-- Nome -->
+    <div class="mb-3">
+      <label class="form-label">Nome Completo *</label>
+      <input type="text" class="form-control" name="nome" [(ngModel)]="aluno.nome" required minlength="3" #nome="ngModel">
+      <div class="text-danger" *ngIf="(nome.touched) && nome.invalid">
+        O nome está inválido
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label class="form-label">E-mail *</label>
+      <input type="email" class="form-control" name="email" [(ngModel)]="aluno.email" required email #email="ngModel">
+      <div class="text-danger" *ngIf="email.touched && email.invalid">
+        O e-mail está inválido
+      </div>
+    </div>
+
+    <!-- Idade -->
+    <div class="mb-3">
+      <label class="form-label">Idade *</label>
+      <input type="number" class="form-control" name="idade" [(ngModel)]="aluno.idade" required min="18" #idade="ngModel">
+      <div class="text-danger" *ngIf="idade.touched && idade.invalid">
+        A idade mínima é 18 anos
+      </div>
+    </div>
+
+    <!-- Senha -->
+    <div class="mb-3">
+      <label class="form-label">Senha *</label>
+      <input type="password" class="form-control" name="senha" [(ngModel)]="aluno.senha" required minlength="6" #senha="ngModel">
+      <div class="text-danger" *ngIf="senha.touched && senha.invalid">
+        A senha deve ter no mínimo 6 caracteres
+      </div>
+    </div>
+
+    <!-- Confirmar Senha -->
+    <div class="mb-3">
+      <label class="form-label">Confirmar Senha *</label>
+      <input type="password" class="form-control" name="confirmarSenha" [(ngModel)]="aluno.confirmarSenha" required #confirmarSenha="ngModel">
+      <div class="text-danger" *ngIf="confirmarSenha.touched && (!senhasIguais())">
+        As senhas não coincidem
+      </div>
+    </div>
+
+    <!-- Gênero -->
+    <div class="mb-3">
+      <label class="form-label">Gênero *</label>
+      <select class="form-select" name="genero" [(ngModel)]="aluno.genero" required #genero="ngModel">
+        <option value="">Selecione</option>
+        <option value="masculino">Masculino</option>
+        <option value="feminino">Feminino</option>
+        <option value="outro">Outro</option>
+      </select>
+      <div class="text-danger" *ngIf="genero.touched && genero.invalid">
+        Selecione um gênero
+      </div>
+    </div>
+
+    <!-- Cidade -->
+    <div class="mb-3">
+      <label class="form-label">Cidade *</label>
+      <select class="form-select" name="cidade" [(ngModel)]="aluno.cidade" required #cidade="ngModel">
+        <option value="">Selecione</option>
+        <option>Colatina</option>
+        <option>Marilândia</option>
+        <option>Linhares</option>
+        <option>Vitória</option>
+        <option>Serra</option>
+        <option>Outra</option>
+      </select>
+      <div class="text-danger" *ngIf="(cidade.touched || cidade.dirty) && cidade.invalid">
+        Selecione uma cidade
+      </div>
+    </div>
+
+    <!-- Termos -->
+    <div class="form-check mb-3">
+      <input type="checkbox" class="form-check-input" name="termos" [(ngModel)]="aluno.termos" required #termos="ngModel">
+      <label class="form-check-label">Aceito os termos *</label>
+      <div class="text-danger" *ngIf="(termos.touched || termos.dirty) && termos.invalid">
+        Você deve aceitar os termos
+      </div>
+    </div>
+
+    <!-- Botão -->
+    <button class="btn btn-primary" type="submit" >
+      Cadastrar
+    </button>
+
+  </form>
+
+  <!-- Resumo -->
+  <div class="card mt-4" *ngIf="enviado">
+    <div class="card-body">
+      <h5 class="card-title">Dados cadastrados</h5>
+      <p><strong>Nome:</strong> {{ aluno.nome }}</p>
+      <p><strong>Email:</strong> {{ aluno.email }}</p>
+      <p><strong>Idade:</strong> {{ aluno.idade }}</p>
+      <p><strong>Gênero:</strong> {{ aluno.genero }}</p>
+      <p><strong>Cidade:</strong> {{ aluno.cidade }}</p>
+    </div>
+  </div>
+</div>
